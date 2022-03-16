@@ -407,7 +407,7 @@ The elements are compared using `operator==` in (1,2,5,6).
 The elements in (3,4,7,8) are compared using a BinaryPredicate `pred`.
 
 ### Parameters and Requirements ###
-- `execspace` and the InputIterators `first1`, `last1`, `first2`, `last2` similar to [Kokkos::Experimental::for_each](#KE::for_each)
+- `execspace` and the InputIterators `first1`, `last1`, `first2`, `last2` similar to [Kokkos::Experimental::for_each](#kokkosexperimentalfor_each)
 - `label`:
   - for 1,3, the default string is: "Kokkos::mismatch_iterator_api_default"
   - for 5,7, the default string is: "Kokkos::mismatch_view_api_default"
@@ -511,7 +511,7 @@ Returns true if `view1` and `view2` are equal and false otherwise for (5,6,7,8)
 - (3,4,7,8): Uses binary predicate `pred` to compare the ranges.
 
 ### Parameters and Requirements ###
-- `execspace`, the InputIterators `first1`, `last1`, `first2` and the views `view1`, `view2` similar to [Kokkos::Experimental::mismatch](#KE::mismatch)
+- `execspace`, the InputIterators `first1`, `last1`, `first2` and the views `view1`, `view2` similar to [Kokkos::Experimental::mismatch](#kokkosexperimentalmismatch)
 - `label`:
   - (1,3): The default string is "Kokkos::equal_iterator_api_default"
   - (5,7): The default string is "Kokkos::equal_view_api_default"
@@ -596,11 +596,11 @@ For (3,4) returns the number of elements in view `v` for which the `pred` is tru
 
 
 ### Parameters and Requirements
-- `execspace`, the InputIterators `first`, `last` and `view` similar to [#Kokkos::Experimental::find_if](#Kokkos::Experimental::find_if)
+- `execspace`, the InputIterators `first`, `last` and `view` similar to [#Kokkos::Experimental::find_if](#kokkosexperimentalfind_if)
 - `label`:
   - 1: The default string is "Kokkos::count_if_iterator_api_default"
   - 3: The default string is "Kokkos::count_if_view_api_default"
-- `pred` is similar to `Kokkos::Experimental::equal`
+- `pred` is similar to [Kokkos::Experimental::equal](#kokkosexperimentalequal)
 
 ## Kokkos::Experimental::count
 
@@ -633,11 +633,11 @@ Returns the number of elements in the range [first,last) that are equal to `valu
 For (3,4) returns the number of elements in `v` that are equal to `value`.
 
 ### Parameters and Requirements
-- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::count_if](#Kokkos::Expeimental::count_if).
+- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::count_if](#kokkosexperimentalcount_if).
 - `label`:
     - 1: The default string is "Kokkos::count_iterator_api_default".
     - 3: The default string is "Kokkos::count_view_api_default".
-- `pred` - similar to [#Kokkos::Expeimental::count_if](#Kokkos::Expeimental::count_if)
+- `pred` - similar to [#Kokkos::Expeimental::count_if](#kokkosexperimentalcount_if)
 
 
 ## Kokkos::Experimental::all_off
@@ -668,11 +668,11 @@ Returns `true` if all the elements in the range [first,last) return `true` for u
 Returns `true` if all the elements in `view` return `true` for unary predicate `pred` in (3,4).
 
 ### Parameters and Requirements
-- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::count](#Kokkos::Expeimental::count).
+- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::count](#kokkosexperimentalcount).
 - `label`:
     - 1: The default string is "Kokkos::all_of_iterator_api_default".
     - 3: The default string is "Kokkos::all_of_view_api_default".
-- `pred` - similar to [#Kokkos::Experimental::count](#Kokkos::Experimental::count)
+- `pred` - similar to [#Kokkos::Experimental::count](#kokkosexperimentalcount)
 
 ## Kokkos::Experimental::any_of
 
@@ -703,11 +703,11 @@ Returns `true` if at least one element in the range [first,last) returns `true` 
 Returns `true` if at least one element in `view` returns `true` for unary predicate `pred` in (3,4).
 
 ### Parameters and Requirements
-- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::all_of](#Kokkos::Expeimental::all_of).
+- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::all_of](#kokkosexperimentalall_of).
 - `label`:
     - 1: The default string is "Kokkos::any_of_iterator_api_default".
     - 3: The default string is "Kokkos::any_of_view_api_default".
-- `pred` - similar to [#Kokkos::Experimental::all_of](#Kokkos::Experimental::all_of)
+- `pred` - similar to [#Kokkos::Experimental::all_of](#kokkosexperimentalall_of)
 
 ## Kokkos::Experimental::none_of
 
@@ -737,11 +737,11 @@ Returns `true` if no element in the range [first,last) returns `true` for unary 
 Returns `true` if no element in `view` returns `true` for unary predicate `pred` in (3,4).
 
 ### Parameters and Requirements
-- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::all_of](#Kokkos::Expeimental::all_of).
+- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::all_of](#kokkosexperimentalall_of).
 - `label`:
     - 1: The default string is "Kokkos::none_of_iterator_api_default".
     - 3: The default string is "Kokkos::none_of_view_api_default".
-- `pred` - similar to [#Kokkos::Experimental::all_of](#Kokkos::Experimental::all_of)
+- `pred` - similar to [#Kokkos::Experimental::all_of](#kokkosexperimentalall_of)
 
 ## Kokkos::Experimental::adjacent_find
 
@@ -793,11 +793,11 @@ Returns the first Kokkos view iterator `it` in (3,4), where `view(it) == view(it
 Returns the first Kokkos view iterator `it` in (7,8), where `pred(view(it), view(it+1))` returns true. 
 
 ### Parameters and Requirements
-- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::all_of](#Kokkos::Expeimental::all_of).
+- `execspace`, `first`, `last` and `view` similar to [#Kokkos::Expeimental::all_of](#kokkosexperimentalall_of).
 - `label`:
     - 1,5: The default string is "Kokkos::adjacent_find_iterator_api_default".
     - 3,7: The default string is "Kokkos::adjacent_find_view_api_default".
-- `pred` - similar to `Kokkos::Experimental::equal`
+- `pred` - similar to [Kokkos::Experimental::equal](#kokkosexperimentalequal)
 
 ## Kokkos::Experimental::lexicographical_compare
 
@@ -862,11 +862,11 @@ Elements (1,2,3,4) are compared using the `<` operator.
 Elements (5,6,7,8) are compared using `comp`.
 
 ### Parameters and Requirements
-- `execspace`, `first1`, `last1`, `first2`, `last2`, `view1` and `view2` similar to [#Kokkos::Expeimental::mismatch](#Kokkos::Expeimental::mismatch).
+- `execspace`, `first1`, `last1`, `first2`, `last2`, `view1` and `view2` similar to [#Kokkos::Expeimental::mismatch](#kokkosexperimentalmismatch).
 - `label`:
     - 1,5: The default string is "Kokkos::lexicographical_compare_iterator_api_defaul".
     - 3,7: The default string is "Kokkos::lexicographical_compare_view_api_default".
-- `pred` - similar to `Kokkos::Experimental::equal`
+- `pred` - similar to [Kokkos::Experimental::equal](#kokkosexperimentalequal)
 
 
 ## Kokkos::Experimental::search
@@ -929,11 +929,11 @@ Searches for the first occurrence of the sequence of elements `s_view` in `view`
 Elements in (1,2,3,4) are compared using `==` and elements in (5,6,7,8) are compared using `pred`.
 
 ### Parameters and Requirements
-- `execspace`, `s_first`, `s_last`, `first`, `last`, `s_view` and `view` similar to [#Kokkos::Expeimental::mismatch](#Kokkos::Expeimental::mismatch).
+- `execspace`, `s_first`, `s_last`, `first`, `last`, `s_view` and `view` similar to [#Kokkos::Expeimental::mismatch](#kokkosexperimentalmismatch).
 - `label`:
     - 1,5: The default string is "Kokkos::search_iterator_api_default".
     - 3,7: The default string is "Kokkos::search_view_api_default".
-- `pred` - similar to `Kokkos::Experimental::equal`
+- `pred` - similar to [Kokkos::Experimental::equal](#kokkosexperimentalequal)
 
 ## Kokkos::Experimental::search_n
 
@@ -997,11 +997,11 @@ Searches the range [first, last) for a range of `count` elements for which the `
 Searches the `view` for a range of `count` elements for which the `pred` returns true for `value` in (7,8).
 
 ### Parameters and Requirements
-- `execspace`, `first`, `last`, `view` and `count` similar to [#Kokkos::Expeimental::for_each_n](#Kokkos::Expeimental::for_each_n).
+- `execspace`, `first`, `last`, `view` and `count` similar to [#Kokkos::Expeimental::for_each_n](#kokkosexperimentalfor_each_n).
 - `label`:
     - 1,5: The default string is "Kokkos::search_n_iterator_api_default".
     - 3,7: The default string is "Kokkos::search_n_view_api_default".
-- `pred` - similar to `Kokkos::Experimental::equal`
+- `pred` - similar to [Kokkos::Experimental::equal](#kokkosexperimentalequal)
 
 ## Kokkos::Experimental::find_first_of
 
@@ -1065,11 +1065,11 @@ Searches the range [first, last) for any of the elements in the range [s_first, 
 Searches `view` for any of the elements in `s_view` in (7,8) for which `pred` evaluates to `true`.
 
 ### Parameters and Requirements
-- `execspace`, `first`, `last`, `view` and `count` similar to [#Kokkos::Expeimental::for_each_n](#Kokkos::Expeimental::for_each_n).
+- `execspace`, `first`, `last`, `view` and `count` similar to [#Kokkos::Expeimental::for_each_n](#kokkosexperimentalfor_each_n).
 - `label`:
     - 1,5: The default string is "Kokkos::find_first_of_iterator_api_default".
     - 3,7: The default string is ""Kokkos::find_first_of_view_api_default".
-- `pred` - similar to `Kokkos::Experimental::equal`
+- `pred` - similar to [Kokkos::Experimental::equal](#kokkosexpeimentalequal)
 
 
 ## Kokkos::Experimental::find_end
@@ -1133,15 +1133,15 @@ Searches for the last occurrence of the sequence [s_first, s_last) in the range 
 Searches for the last occurrence of the `s_view` in `view`  in (7,8) for which `pred` evaluates to true.
 
 ### Parameters and Requirements
-- `execspace`, `first`, `last`, `view` and `count` similar to [#Kokkos::Expeimental::for_each_n](#Kokkos::Expeimental::for_each_n).
+- `execspace`, `first`, `last`, `view` and `count` similar to [#Kokkos::Expeimental::for_each_n](#kokkosexpeimentalfor_each_n).
 - `label`:
     - 1,5: The default string is "Kokkos::search_n_iterator_api_default".
     - 3,7: The default string is "Kokkos::search_n_view_api_default".
-- `pred` - similar to `Kokkos::Experimental::equal`
+- `pred` - similar to [Kokkos::Experimental::equal](#kokkosexpeimentalequal)
 
 ### Parameters and Requirements
-- `execspace`, `s_first`, `s_last`, `first`, `last`, `s_view` and `view` similar to [#Kokkos::Expeimental::search](#Kokkos::Expeimental::search).
+- `execspace`, `s_first`, `s_last`, `first`, `last`, `s_view` and `view` similar to [#Kokkos::Expeimental::search](#kokkosexpeimentalsearch).
 - `label`:
     - 1,5: The default string is "Kokkos::find_end_iterator_api_default".
     - 3,7: The default string is "Kokkos::find_end_view_api_default".
-- `pred` - similar to `Kokkos::Experimental::equal`
+- `pred` - similar to [Kokkos::Experimental::equal](#kokkosexperimentalequal)
